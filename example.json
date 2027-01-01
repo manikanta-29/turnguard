@@ -1,0 +1,64 @@
+{
+  "baseline": {
+    "rows": [
+      {
+        "name": "Late after transfer",
+        "errors": [
+          "step 3: expected ignored, got confirmed",
+          "step 3: unexpected database write",
+          "final appointment mismatch"
+        ],
+        "trace": [
+          {
+            "input": "{\"kind\": \"final\", \"id\": \"a\", \"text\": \"book 09:00\"}",
+            "ms": 13.875,
+            "action": "lookup",
+            "visits": []
+          },
+          {
+            "input": "{\"kind\": \"final\", \"id\": \"h\", \"text\": \"Actually, please get reception\"}",
+            "ms": 13.895,
+            "action": "handoff",
+            "visits": []
+          },
+          {
+            "input": "{\"kind\": \"result\", \"id\": \"a\", \"available\": true}",
+            "ms": 17.758,
+            "action": "confirmed",
+            "visits": [
+              "09:00"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "guarded": {
+    "rows": [
+      {
+        "name": "Late after transfer",
+        "errors": [],
+        "trace": [
+          {
+            "input": "{\"kind\": \"final\", \"id\": \"a\", \"text\": \"book 09:00\"}",
+            "ms": 9.91,
+            "action": "lookup",
+            "visits": []
+          },
+          {
+            "input": "{\"kind\": \"final\", \"id\": \"h\", \"text\": \"Actually, please get reception\"}",
+            "ms": 13.437,
+            "action": "handoff",
+            "visits": []
+          },
+          {
+            "input": "{\"kind\": \"result\", \"id\": \"a\", \"available\": true}",
+            "ms": 15.276,
+            "action": "ignored",
+            "visits": []
+          }
+        ]
+      }
+    ]
+  }
+}

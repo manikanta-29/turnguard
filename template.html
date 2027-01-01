@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TurnGuard | Call review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f7;color:#173042;font:16px/1.5 system-ui}
+main,header{max-width:1080px;padding:24px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #bbcbd2}
+header b{letter-spacing:.08em}header span,summary span{font-size:13px;font-weight:650;color:#046559}
+h1{font-size:clamp(28px,5vw,46px);letter-spacing:-.04em;line-height:1.1;margin:12px 0}
+h2{margin:28px 0 12px}h3{margin:0 0 12px}p{max-width:70ch;color:#475e6c}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+article,details{border:1px solid #d1dce2;background:white;border-radius:10px;padding:18px}
+article{border-top:4px solid #ad572a}article+article{border-color:#d1dce2;border-top-color:#00766c}
+ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;color:#536878;font-size:14px}
+strong{display:block;font-size:24px;color:#183344;font-variant-numeric:tabular-nums}
+details{margin:8px 0;padding:0;overflow-wrap:anywhere}
+summary{cursor:pointer;padding:14px 18px;font-weight:600}summary span{float:right}
+details[data-result=Failed] span{color:#a12c23}
+details .pair{padding:18px;border-top:1px solid #d1dce2;background:#fafcfd;font-size:14px}
+ol{padding-left:22px}code{display:block;color:#476274;margin-top:10px}
+input,select{font:inherit;padding:9px;border:1px solid #b1c6ce;border-radius:6px;width:100%;background:white;color:inherit}
+label{font-size:14px}#count{font-size:14px}
+@media(max-width:650px){.pair{grid-template-columns:minmax(0,1fr)}main,header{padding:14px}summary{font-size:14px}}
+</style>
+<header><b>TURNGUARD</b><span>@VERDICT@</span></header>
+<main><h1>Appointment call review</h1>
+<p>Compare the same synthetic calls before and after invalidating stale requests. Review means the suite passed and a person should inspect the results.</p>
+<div class="pair"><article><h3>Baseline</h3><ul>@OLD@</ul></article><article><h3>Guarded</h3><ul>@NEW@</ul></article></div>
+<h2>Call traces</h2>
+<div class="pair"><label>Search scenarios<input type="search" placeholder="Try transfer"></label>
+<label>Outcome<select><option>All</option><option>Fixed</option><option>Passed</option><option>Failed</option></select></label></div>
+<p id="count" aria-live="polite"></p>
+@ROWS@
+</main>
+<script>
+const search=document.querySelector('input'), filter=document.querySelector('select');
+function update(){
+  let n=0;
+  for(const row of document.querySelectorAll('details')){
+    const match=row.querySelector('summary').firstChild.textContent.toLowerCase().includes(search.value.trim().toLowerCase());
+    row.hidden=!match || (filter.value!=='All' && row.dataset.result!==filter.value);
+    if(!row.hidden)n++;
+  }
+  document.querySelector('#count').textContent=n+' calls shown';
+}
+search.oninput=filter.onchange=update;
+update();
+</script></html>
